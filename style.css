@@ -193,5 +193,9 @@ footer p{margin:0;max-width:70ch}footer .fine{margin-top:.35rem;opacity:.75;font
 footer{text-align:center;padding-top:3.2rem}
 footer .sign{font:700 clamp(2rem,5vw,3.4rem)/1 var(--hw);color:var(--red);rotate:-2deg;margin:0 auto .9rem;max-width:none}
 footer p{margin-inline:auto}
+footer .credits{margin-bottom:.8rem;line-height:1.6}
+footer a{color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+footer a:hover{color:#f0a08f}
+footer a:focus-visible{outline:2px solid var(--paper);outline-offset:3px}
 
 @media (prefers-reduced-motion:reduce){.c,.c.found,#lg li,.rl input::before{animation:none;transition:none}}
