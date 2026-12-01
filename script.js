@@ -63,7 +63,7 @@ upd();bal();vow();
 
 
 /* ---- hero headline: cut-out word strips fitted to the screen ---- */
-const WD=['Scroll.','Bend,','Don’t','break.'],hl=$('#hl');let wide;
+const WD=['Phone','buzzing?','Bend,','don’t break.'],hl=$('#hl');let wide;
 function rows(){const w=innerWidth/innerHeight>1.1;if(w===wide)return false;wide=w;
  const R=w?[[0,1],[2,3]]:[[0],[1],[2],[3]],K=['','k','','r'];
  hl.innerHTML=R.map(r=>'<div class="row"><div class="pc">'+r.map(i=>'<div class="strip'+(K[i]?' '+K[i]:'')+'">'+WD[i]+'</div>').join('')+'</div></div>').join('');return true}
@@ -89,7 +89,6 @@ function intro(instant){$$('#hl .pc').forEach((p,i)=>gsap.fromTo(p,{scale:1.5,op
 if(G()){
  gsap.registerPlugin(ScrollTrigger);
  intro(false);
- gsap.from('.meta>*',{y:24,opacity:0,duration:.8,delay:.75,stagger:.12,ease:'power3.out',clearProps:'transform,opacity'});
  setupPeel();
  gsap.to('#bg',{scale:1.14,yPercent:-4,ease:'none',scrollTrigger:{trigger:'main',start:'top top',end:'bottom bottom',scrub:true}});
 
@@ -114,7 +113,6 @@ if(G()){
  $$('h2').forEach(h=>{const t=h.textContent.trim();h.setAttribute('aria-label',t);
   h.innerHTML=t.split(/\s+/).map(w=>'<span class="strip" aria-hidden="true">'+w+'</span>').join('');
   gsap.from(h.children,{scale:1.6,opacity:0,rotation:()=>gsap.utils.random(-14,14),duration:.5,ease:'back.out(2)',stagger:.1,clearProps:'transform,opacity',scrollTrigger:{trigger:h,start:'top 82%',once:true}})});
- gsap.from('.lab',{opacity:0,x:-30,rotation:-8,duration:.5,ease:'power3.out',stagger:0,scrollTrigger:{trigger:'#lock',start:'top 80%',once:true}});
 
  /* sheets stack: each one is held while the next slides over it */
  const sh=$$('.sheet');
@@ -142,7 +140,6 @@ if(G()){
 
  /* pasted pieces land once */
  $$('.msg,.ringwrap,.card').forEach(e=>gsap.from(e,{y:50,rotation:gsap.utils.random(-7,7),opacity:0,duration:.7,ease:'power3.out',clearProps:'transform,opacity',scrollTrigger:{trigger:e,start:'top 85%',once:true}}));
- gsap.from('.rl label',{x:60,opacity:0,stagger:.07,duration:.6,ease:'power3.out',clearProps:'transform,opacity',scrollTrigger:{trigger:'.rl',start:'top 82%',once:true}});
 
  /* bend, don't break: every cut strip skews with scroll speed and springs back */
  const bend=$$('#hl .pc, h2, .track'),px={v:0},set=bend.map(el=>gsap.quickSetter(el,'skewX','deg')),cl=gsap.utils.clamp(-11,11);
