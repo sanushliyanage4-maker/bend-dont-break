@@ -62,14 +62,18 @@ upd();bal();vow();
 
 
 
-/* ---- hero headline: cut-out word strips fitted to the screen ---- */
-const WD=['Phone','buzzing?','Bend,','don’t break.'],hl=$('#hl');let wide;
+/* ---- hero headline: a marker note on tape, then one big line that literally bends ---- */
+const hl=$('#hl');let wide;
+/* letters sit on an arc: lifted in the middle, each one tilted along the curve */
+const arc=(line,cls)=>{const ch=[...line],n=ch.length-1;
+ return ch.map((c,i)=>{const t=n?i/n:.5,y=(-Math.sin(Math.PI*t)*.14).toFixed(3),r=(-Math.cos(Math.PI*t)*7).toFixed(2);
+  return c===' '?'<span class="sp"></span>':'<span class="ch'+(cls&&cls(i)?' r':'')+'" style="--y:'+y+'em;--r:'+r+'deg">'+c+'</span>'}).join('')};
 function rows(){const w=innerWidth/innerHeight>1.1;if(w===wide)return false;wide=w;
- const R=w?[[0,1],[2,3]]:[[0],[1],[2],[3]],K=['','k','','r'];
- hl.innerHTML=R.map(r=>'<div class="row"><div class="pc">'+r.map(i=>'<div class="strip'+(K[i]?' '+K[i]:'')+'">'+WD[i]+'</div>').join('')+'</div></div>').join('');return true}
-function fit(){const bw=hl.clientWidth*.94;$$('#hl .row').forEach(r=>{const pc=r.querySelector('.pc'),st=[...pc.children];st.forEach(x=>x.style.transform='none');pc.style.fontSize='100px';
- const f=Math.min(100*bw/(pc.offsetWidth+8),100*r.clientHeight/(pc.offsetHeight+12));pc.style.fontSize=f+'px';
- const k=Math.min(1.5,Math.max(1,r.clientHeight/pc.offsetHeight));st.forEach(x=>x.style.transform='scaleY('+k+')')})}
+ const full='Bend, don’t break.',brk=full.indexOf('break');
+ const lines=w?[[full,i=>i>=brk]]:[['Bend,'],['don’t break.',i=>i>=6]];
+ hl.innerHTML='<div class="row tag"><span class="tape">Phone buzzing?</span></div>'+lines.map(([l,c])=>'<div class="row big"><div class="pc">'+arc(l,c)+'</div></div>').join('');return true}
+function fit(){const bw=hl.clientWidth*.96;$$('#hl .row.big').forEach(r=>{const pc=r.querySelector('.pc');pc.style.fontSize='100px';
+ pc.style.fontSize=Math.min(100*bw/(pc.offsetWidth+8),100*r.clientHeight/(pc.offsetHeight*1.2+10))+'px'})}
 rows();fit();document.fonts&&document.fonts.ready.then(()=>{fit();window.ScrollTrigger&&ScrollTrigger.refresh()});
 
 /* ---- band ---- */
@@ -84,7 +88,10 @@ function setupPeel(){if(!G())return;peel&&peel.scrollTrigger&&peel.scrollTrigger
  peel.to('.meta',{y:-60,opacity:0,ease:'none'},0)}
 addEventListener('resize',()=>{if(rows()){setupPeel();if(G()){intro(true);ScrollTrigger.refresh()}}fit()});
 
-function intro(instant){$$('#hl .pc').forEach((p,i)=>gsap.fromTo(p,{scale:1.5,opacity:0,rotation:(i%2?9:-9)},{scale:1,opacity:1,rotation:0,duration:instant?0:.55,delay:instant?0:.15+i*.13,ease:'back.out(1.8)',clearProps:'transform,opacity'}))}
+/* the tape is laid down, then the letters drop onto the curve one by one */
+function intro(instant){const d=instant?0:1;
+ gsap.fromTo('#hl .tape',{scaleX:0},{scaleX:1,duration:.45*d,ease:'power2.out',clearProps:'transform'});
+ gsap.fromTo('#hl .ch',{yPercent:-90,opacity:0},{yPercent:0,opacity:1,duration:.5*d,delay:.3*d,stagger:.035*d,ease:'back.out(2.2)',clearProps:'transform,opacity'})}
 
 if(G()){
  gsap.registerPlugin(ScrollTrigger);
