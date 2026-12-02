@@ -199,8 +199,7 @@ footer a:hover{color:#f0a08f}
 footer a:focus-visible{outline:2px solid var(--paper);outline-offset:3px}
 
 /* hero headline: marker on masking tape, then poster letters bent along an arc */
-#hl .row.tag{flex:0 0 auto}
-#hl .row.big{justify-content:flex-start}
+#hl .row.tag{flex:0 0 auto}#hl .row.big{justify-content:flex-start}
 #hl .row.big+.row.big{justify-content:flex-end}
 #hl .row.big:only-of-type,#hl .row.tag+.row.big:last-child{justify-content:center}
 #hl .pc{gap:0;filter:drop-shadow(.05em .06em 0 rgba(22,19,15,.9));rotate:0deg}

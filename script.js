@@ -72,8 +72,10 @@ function rows(){const w=innerWidth/innerHeight>1.1;if(w===wide)return false;wide
  const full='Bend, don’t break.',brk=full.indexOf('break');
  const lines=w?[[full,i=>i>=brk]]:[['Bend,'],['don’t break.',i=>i>=6]];
  hl.innerHTML='<div class="row tag"><span class="tape">Phone buzzing?</span></div>'+lines.map(([l,c])=>'<div class="row big"><div class="pc">'+arc(l,c)+'</div></div>').join('');return true}
-function fit(){const bw=hl.clientWidth*.96;$$('#hl .row.big').forEach(r=>{const pc=r.querySelector('.pc');pc.style.fontSize='100px';
- pc.style.fontSize=Math.min(100*bw/(pc.offsetWidth+8),100*r.clientHeight/(pc.offsetHeight*1.2+10))+'px'})}
+/* every big line gets the same size: whichever line is tightest decides */
+function fit(){const bw=hl.clientWidth*.96,R=$$('#hl .row.big');
+ const f=Math.min(...R.map(r=>{const pc=r.querySelector('.pc');pc.style.fontSize='100px';return Math.min(100*bw/(pc.offsetWidth+8),100*r.clientHeight/(pc.offsetHeight*1.2+10))}));
+ R.forEach(r=>r.querySelector('.pc').style.fontSize=f+'px')}
 rows();fit();document.fonts&&document.fonts.ready.then(()=>{fit();window.ScrollTrigger&&ScrollTrigger.refresh()});
 
 /* ---- band ---- */
