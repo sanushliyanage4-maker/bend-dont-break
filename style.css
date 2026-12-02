@@ -198,4 +198,15 @@ footer a{color:inherit;text-decoration:underline;text-underline-offset:3px;curso
 footer a:hover{color:#f0a08f}
 footer a:focus-visible{outline:2px solid var(--paper);outline-offset:3px}
 
+/* hero headline: marker on masking tape, then poster letters bent along an arc */
+#hl .row.tag{flex:0 0 auto}
+#hl .row.big{justify-content:flex-start}
+#hl .row.big+.row.big{justify-content:flex-end}
+#hl .row.big:only-of-type,#hl .row.tag+.row.big:last-child{justify-content:center}
+#hl .pc{gap:0;filter:drop-shadow(.05em .06em 0 rgba(22,19,15,.9));rotate:0deg}
+.tape{display:inline-block;transform-origin:0 50%;background:var(--tape);color:var(--red);font:700 clamp(2.1rem,5.5vw,4.4rem)/1 var(--hw);text-transform:none;padding:.12em .5em .2em;rotate:-3deg;box-shadow:3px 4px 0 rgba(22,19,15,.35);clip-path:polygon(2% 8%,0 30%,2.5% 52%,0 76%,2% 100%,98% 94%,100% 70%,97.5% 46%,100% 22%,98% 0)}
+#hl .ch{display:inline-block;translate:0 var(--y);rotate:var(--r);color:var(--paper);-webkit-text-stroke:.045em var(--ink);paint-order:stroke fill;text-shadow:.055em .055em 0 var(--red)}
+#hl .ch.r{color:var(--red);text-shadow:.055em .055em 0 var(--paper)}
+#hl .sp{display:inline-block;width:.24em}
+
 @media (prefers-reduced-motion:reduce){.c,.c.found,#lg li,.rl input::before{animation:none;transition:none}}
