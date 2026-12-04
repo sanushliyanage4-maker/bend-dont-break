@@ -17,14 +17,14 @@ function notes(v,l,cm){const u=l.replace(/[@4]/g,'a').replace(/0/g,'o').replace(
  if(/(19|20)\d\d/.test(v))n.push('A year. Birthday? I check those early.');
  if(/^[A-Z][a-z]+[\d\W]+$/.test(v))n.push('Capital first, number at the end. Everyone does that.');
  if(KB.test(l))n.push('A keyboard pattern. Saw that coming.');
- if(!n.length)n.push(v.length>=16?'Long and random. Ugh. I’ll go rob someone else.':'No obvious habits. Still short enough to try.');
+ if(!n.length)n.push(v.length>=16?'Long, and none of the usual habits. Ugh. I’ll go rob someone else.':'No obvious habits. Still short enough to try.');
  return n}
 function upd(){const v=pw.value,l=v.toLowerCase();let b=0;
  if(v){let k=0;/[a-z]/.test(v)&&(k+=26);/[A-Z]/.test(v)&&(k+=26);/\d/.test(v)&&(k+=10);/[^a-zA-Z0-9]/.test(v)&&(k+=32);
   b=v.length*Math.log2(k);const cm=CM.some(w=>l.includes(w));
   if(cm)b=Math.min(b,22);else if(KB.test(l))b*=.6;
   if(/^[a-z ]+$/i.test(v))b=Math.min(b,v.length*2.6);
-  const s=Math.pow(2,b-1)/1e10;$('#t').textContent=WHEN.find(([m])=>s<m)[1]+'.';$('#ex').textContent='(about '+fmt(s)+')';
+  const s=Math.pow(2,b-1)/1e10;$('#t').textContent=WHEN.find(([m])=>s<m)[1]+'.';$('#ex').textContent='('+fmt(s)+')';
   $('#tn').innerHTML=notes(v,l,cm).map(x=>'<li>'+x+'</li>').join('')}
  else{$('#t').textContent='Waiting…';$('#ex').textContent='';$('#tn').innerHTML='<li>Nothing yet. Go on, type something.</li>'}
  $('#m').style.transform='scaleX('+Math.min(b/80,1)+')';if(b>=60)mark('lock')}
