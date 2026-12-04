@@ -430,7 +430,7 @@ if (canAnimate()) {
     })
   });
 
-  $$('.msg,.ringwrap,.card').forEach((piece) => gsap.from(piece, {
+  $$('.msg,.ringwrap,.card,.before').forEach((piece) => gsap.from(piece, {
     y: 50, rotation: gsap.utils.random(-7, 7), opacity: 0, duration: 0.7, ease: 'power3.out',
     clearProps: 'transform,opacity', scrollTrigger: { trigger: piece, start: 'top 85%', once: true }
   }));
