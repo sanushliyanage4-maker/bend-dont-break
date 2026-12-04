@@ -203,6 +203,19 @@ updateScreenTime();
 updateRules();
 
 
+function tornEdges() {
+  const top = [];
+  const bottom = [];
+  for (let x = 0; x <= 100; x += 2.5) {
+    top.push(x + '% ' + (1 + Math.random() * 14).toFixed(1) + 'px');
+    bottom.unshift(x + '% calc(100% - ' + (1 + Math.random() * 11).toFixed(1) + 'px)');
+  }
+  return 'polygon(' + top.concat(bottom).join(',') + ')';
+}
+
+$$('.sheet').forEach((sheet) => (sheet.style.clipPath = tornEdges()));
+
+
 const headline = $('#hl');
 let isWide;
 
