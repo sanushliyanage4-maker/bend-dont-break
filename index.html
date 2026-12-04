@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <a class="skip" href="#lock">Skip to the first drill</a>
@@ -41,15 +41,14 @@
   <input id="pw" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type here">
   <div class="lk">
    <div>
-    <p class="kick">A fast attacker needs</p>
-    <div class="big" id="t" aria-live="polite">Waiting for a password</div>
+    <p class="kick">A thief guessing 10 billion times a second gets in</p>
+    <div class="big" id="t" aria-live="polite">Waiting…</div>
+    <p id="ex"></p>
     <div class="meter"><i id="m"></i></div>
-    <p id="bits"></p>
-    <button id="gen" type="button">Generate 16 random characters</button>
+    <button id="gen" type="button">Make me a strong one</button>
    </div>
-   <ul id="ck"><li>14+ characters</li><li>Mix it up, or just go past 20</li><li>No “password”, no “qwerty”</li></ul>
+   <div class="notes taped"><p class="nh">The thief’s notebook</p><ul id="tn" aria-live="polite"></ul></div>
   </div>
-  <p class="small" style="margin-top:2.2rem">At 10 billion guesses a second. Long beats clever, every time.</p>
  </div>
 </section>
 
@@ -129,6 +128,6 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="script.js?v=6"></script>
+<script src="script.js?v=7"></script>
 </body>
 </html>
